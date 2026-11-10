@@ -3,6 +3,13 @@ Generated from CHANGELOG.md by scripts/steam-changelog.mjs; release.sh uploads t
 To fix an old Workshop entry, paste the text under its ==== line into that entry's Edit box on the change-notes page.
 A block edited by hand is kept as-is. Delete a block to regenerate it from CHANGELOG.md.
 
+==== 3.0.1 | 2026-11-10 | src ffc2c594ffe8 | gen fa03eba98da4 ====
+[b]Version 3.0.1 · 10 November 2026[/b]
+Works with the Civilization VII 1.5.1 update.
+
+[b]Fixed[/b]
+• Dates with a month in them. The update's new calendar gives late-age turns dates like “September, 1750 CE”, and in languages that write the month as a number the mod read that number as the year, so a five-year war could show as lasting nearly two thousand years and the “last 25 years” filters picked the wrong turns. War lengths, war names and the year filters now read the year itself.
+
 ==== 3.0.0 | 2026-11-01 | src f35414b9b1cd | gen b99d2dc6f320 ====
 [b]Version 3.0.0 · 1 November 2026[/b]
 The Hall of Fame moves into a file of its own, the chart history in your save shrinks to about a quarter of its size, and a turn ends with less work. Going back to 2.10.0 afterwards hides this version's data until you update again, so this is a major version.

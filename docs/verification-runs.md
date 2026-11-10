@@ -4,6 +4,19 @@ What's been seen working in a running game, with the run that showed it. Everyth
 the workspace's `WATCH_LIST.md`. This file stays out of the release notes: `CHANGELOG.md` feeds the Workshop change
 note.
 
+## Dates with a month in them, on game 1.5.1 (3.0.1)
+
+Two lab games on 2026-11-10, game 1.5.1, the mod alone, the 3.0.1 working copy.
+
+- Standard speed, Antiquity, turns 1-6: the dock button sits in its row, the screen opens from it with the charts
+  drawn, and the Relations ring and the Settlements table draw. The mod's stored date equals the game's banner on
+  every sampled turn (4000, 3880, 3840 and 3800 BCE, 40 years a turn).
+- Marathon, Modern, turns 1-4 (eight months a turn): the mod shows the banner's dates with their months ("January,
+  1750 CE", "September, 1750 CE", "May, 1751 CE", "January, 1752 CE"), reads the right year from each, and the "last 25
+  years" filter keeps all four turns.
+- Only English dates were seen. The case the fix is for, a language that writes the month as a number, was tested
+  offline only and is on the watch list.
+
 ## Hall of Fame game detail under the write cadence (Unreleased)
 
 One lab game on 2026-11-01, the working copy at 1487e43, every other mod off, Antiquity seed 4242, driven to turn 9

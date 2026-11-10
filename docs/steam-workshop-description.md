@@ -1,5 +1,5 @@
 [h1]Demographics[/h1]
-[b]Version 2.9.0. For Civilization VII 1.5.0.[/b] With Partisans, risings show on the War Timeline and in the Chronicle, and the ranking boards fit small screens.
+[b]Version 3.0.1. For Civilization VII 1.5.0 and 1.5.1.[/b] Dates with a month in them, new in the 1.5.1 update, read the right year, so war lengths and the year filters come out right.
 Demographics adds graphs, civilization rankings, global relations, war history, campaign history and a Hall of Fame to Civilization VII. It records every civilization's figures each turn, so you can see how the world changes over a game. It only reads the game: balance, opponents and base-game files are untouched.
 It follows robk's InfoAddict (Civ V) and Gedemon's CivGraphs (Civ VI), and builds on Slothoth's Global Relations panel (Civ VII) with more diplomacy and filtering.
 [h2]Graphs and rankings[/h2]

@@ -246,7 +246,7 @@ small-screen layout that makes room for names on the ranking boards (see Known l
 
 ### The Civilization VII storage bug
 
-Civilization VII 1.5.0 has a bug in the storage mods use for their settings: whatever entry a mod asks for, the game
+Civilization VII 1.5.0 has a bug in the storage mods use for their settings, and 1.5.1 still has it: whatever entry a mod asks for, the game
 returns whichever mod's entry sorts first. Only that one mod's data works. The entry that Demographics and most mod
 option panels share is never read back, so settings reset every launch. It is a game bug for Firaxis to fix, and a
 reproduction is written up for their support portal.
