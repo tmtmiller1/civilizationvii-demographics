@@ -118,7 +118,29 @@ function testUnreachedAgesFallBackToFullDomain() {
   );
 }
 
+function testYearWindowReadsMonthDates() {
+  // Late Modern turns are half a year long, so the date carries a month. The year is read from it whichever
+  // side the month is on, and "the last 2 years" is the four half-year turns before the newest one.
+  const samples = [];
+  const months = ["1月", "7月"];
+  for (let i = 0; i < 10; i++) {
+    samples.push({
+      chartTurn: i + 1,
+      turn: i + 1,
+      age: "AGE_MODERN",
+      gameYear: months[i % 2] + "、西暦" + (1950 + Math.floor(i / 2)) + "年"
+    });
+  }
+  const history = { version: 1, ageBoundaries: [], eliminated: {}, samples };
+  assert.deepEqual(
+    computeTurnRange(history, "2"),
+    { min: 5, max: 10 },
+    "a month number in front of the year isn't read as the year"
+  );
+}
+
 testAgeFiltersPresentAndEnabled();
+testYearWindowReadsMonthDates();
 testAge1Window();
 testAge2Window();
 testAge3Window();

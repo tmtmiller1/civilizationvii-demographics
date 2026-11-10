@@ -13,6 +13,7 @@ import {
   sampleX
 } from "/demographics/ui/screen-demographics/charts/line/chart-line-axis.js";
 import { makeLogger } from "/demographics/ui/core/demographics-log.js";
+import { parseYear } from "/demographics/ui/screen-demographics/charts/wars/chart-wars-naming.js";
 
 /**
  * A single time-range filter pill definition.
@@ -50,18 +51,14 @@ export const TIME_FILTERS = [
 ];
 
 /**
- * Parse "2375 BCE" → -2375 ; "300 CE" → 300 ; "1450" (no era) → 1450.
+ * Parse "2375 BCE" → -2375 ; "300 CE" → 300 ; "1450" (no era) → 1450 ; "July, 1950 CE" → 1950.
  * @param {*} text
  * @returns {number|undefined} Signed year, or undefined when unparseable.
  */
 function parseGameYear(text) {
   if (typeof text !== "string") return undefined;
-  const match = text.match(/(-?\d+)\s*(BCE|BC|AD|CE)?/i);
-  if (!match) return undefined;
-  const year = parseInt(match[1], 10);
-  if (!isFinite(year)) return undefined;
-  const era = (match[2] || "").toUpperCase();
-  return era === "BCE" || era === "BC" ? -year : year;
+  const year = parseYear(text);
+  return typeof year === "number" ? year : undefined;
 }
 
 /** @param {DemoHistory|undefined} history */

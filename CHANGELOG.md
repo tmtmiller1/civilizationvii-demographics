@@ -5,6 +5,16 @@ follows [Keep a Changelog](https://keepachangelog.com/) and Semantic Versioning.
 The Steam Workshop change note for each release is generated from the matching
 section below by `scripts/steam-changelog.mjs`.
 
+## [3.0.1] - 2026-11-10
+
+Works with the Civilization VII 1.5.1 update.
+
+### Fixed
+- Dates with a month in them. The update's new calendar gives late-age turns dates like "September, 1750 CE", and in
+  languages that write the month as a number the mod read that number as the year, so a five-year war could show as
+  lasting nearly two thousand years and the "last 25 years" filters picked the wrong turns. War lengths, war names and
+  the year filters now read the year itself.
+
 ## [3.0.0] - 2026-11-01
 
 The Hall of Fame moves into a file of its own, the chart history in your save shrinks to about a quarter of its size,

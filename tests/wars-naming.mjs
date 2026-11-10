@@ -30,6 +30,14 @@ assert.equal(parseYear("100 CE"), 100);
 assert.equal(parseYear("123"), 123);
 assert.equal(parseYear(42), 42);
 assert.equal(parseYear("bad"), null);
+// Turns shorter than a year carry a month; the year is still the year, whichever side the month is on.
+assert.equal(parseYear("July, 1950 CE"), 1950);
+assert.equal(parseYear("1950 CE,July"), 1950);
+assert.equal(parseYear("7月、西暦1950年"), 1950);
+assert.equal(parseYear("서기 1950년 7월"), 1950);
+assert.equal(parseYear("公元1950年，七月"), 1950);
+assert.equal(parseYear("Juli 1950 n. Chr."), 1950);
+assert.equal(parseYear("7月15日、西暦1950年"), 1950);
 assert.equal(parseYear(null), null);
 const savedParseInt = globalThis.parseInt;
 globalThis.parseInt = () => NaN;
@@ -192,6 +200,14 @@ assert.equal(nullTail.size, byId.size);
 
 assert.equal(warDurationYears(shortBilateral, turnYearMap, 400), 20);
 assert.equal(warDurationYears({ startTurn: 1, endTurn: 1 }, turnYearMap, 400), 1);
+// A war that starts before the dates carry months and ends after: five years, not the gap to month 7.
+assert.equal(
+  warDurationYears({ startTurn: 1, endTurn: 9, startYear: "西暦1945年", endYear: "7月、西暦1950年" }, turnYearMap, 400),
+  5
+);
+// Two half-year turns in the same year still read as one year, never zero.
+const halfYearWar = { startTurn: 1, endTurn: 2, startYear: "January, 1950 CE", endYear: "July, 1950 CE" };
+assert.equal(warDurationYears(halfYearWar, turnYearMap, 400), 1);
 assert.equal(
   warDurationYears(
     {

@@ -224,7 +224,26 @@ function romanize(n) {
 }
 
 /**
- * Parse a Civ7 gameYear ("2725 BCE", "100 CE", "1842") into a signed integer
+ * The year's digits in a game date, with its era word if one follows. Turns shorter than a year carry a
+ * month ("July, 1950 CE"), and in some languages the month is a number that comes first ("7月、西暦1950年"),
+ * so the run with an era word wins, then the longest run: a month or day number is never longer than the
+ * year beside it.
+ * @param {string} text
+ * @returns {{digits: string, era: string}|null}
+ */
+function yearRun(text) {
+  /** @type {{digits: string, era: string}|null} */
+  let best = null;
+  for (const match of text.matchAll(/(-?\d+)\s*(BCE|BC|CE|AD)?/gi)) {
+    const run = { digits: match[1], era: (match[2] || "").toUpperCase() };
+    if (run.era) return run;
+    if (!best || run.digits.replace("-", "").length > best.digits.replace("-", "").length) best = run;
+  }
+  return best;
+}
+
+/**
+ * Parse a Civ7 gameYear ("2725 BCE", "100 CE", "1842", "July, 1950 CE") into a signed integer
  * (BCE → negative). Numbers pass through.
  * @param {*} year The year string or number.
  * @returns {number|null}
@@ -232,12 +251,11 @@ function romanize(n) {
 export function parseYear(year) {
   if (typeof year !== "number") {
     if (typeof year !== "string") return null;
-    const match = year.match(/(-?\d+)\s*(BCE|BC|CE|AD)?/i);
-    if (!match) return null;
-    const value = parseInt(match[1], 10);
+    const run = yearRun(year);
+    if (!run) return null;
+    const value = parseInt(run.digits, 10);
     if (!isFinite(value)) return null;
-    const era = (match[2] || "").toUpperCase();
-    return era === "BCE" || era === "BC" ? -value : value;
+    return run.era === "BCE" || run.era === "BC" ? -value : value;
   }
   return year;
 }
